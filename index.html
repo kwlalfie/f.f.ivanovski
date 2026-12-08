@@ -8,35 +8,45 @@
 </head>
 <body>
 
-<div class="fade-edge top"></div>
-<div class="fade-edge bottom"></div>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-mark" href="#top">F.F. IVANOVSKI</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Albums</a></li>
-      <li><a href="#listening">Listening</a></li>
-      <li><a href="#soundcloud">SoundCloud</a></li>
-      <li><a href="blog/">Blog</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<nav class="bar bar--top" aria-label="Main">
+  <div class="item item--mark">
+    <a class="cell" href="#top"><span>F.F. IVANOVSKI</span></a>
   </div>
+
+  <ul class="bar-links">
+    <li class="item"><a class="cell" href="#about"><span>ABOUT</span></a></li>
+    <li class="item"><a class="cell" href="#work"><span>ALBUMS</span></a></li>
+    <li class="item"><a class="cell" href="#listening"><span>LISTEN</span></a></li>
+    <li class="item"><a class="cell" href="#soundcloud"><span>SOUNDCLOUD</span></a></li>
+    <li class="item"><a class="cell" href="blog/"><span>BLOG</span></a></li>
+    <li class="item"><a class="cell" href="#contact"><span>CONTACT</span></a></li>
+  </ul>
+
+  <div class="item item--menu" hidden>
+    <button class="cell" type="button" aria-expanded="false"><span>MENU</span></button>
+  </div>
+
+  <ul class="menu-panel"></ul>
 </nav>
 
-<div id="top"></div>
+<div id="top">
+  <br>
+  <br>
+  <br>
+</div>
 
 <header class="hero">
-  <h1>F.F.IVANOVSKI: cornwall-based experimental ambient art-pop musician.</h1>
-  <p class="hero-sub">channelling elements of folk, krautrock, and 60s pop.</p>
+  <h1>F.F.IVANOVSKI</h1>
+
+  <p class="hero-sub">cornwall based experimental ambient art-pop. channelling elements of folk, krautrock, and 60s pop. </p>
 </header>
 
 <section id="about">
   <div class="wrap">
     <div class="section-head">
       <span class="section-num">01</span>
-      <h2 class="section-title">About</h2>
+      <h2 class="section-title">ABOUT</h2>
     </div>
     <div class="about-grid">
       <img src="https://res.cloudinary.com/kgxqnyae/image/upload/f_auto,q_auto/6AB021B7-F437-49AC-BB2E-FF54DABAC9E0_1_102_a_wyoof3" alt="F.F. Ivanovski's profile photo">
@@ -51,7 +61,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="section-num">02</span>
-      <h2 class="section-title">Work</h2>
+      <h2 class="section-title">ALBUMS</h2>
     </div>
     <div class="work-grid">
       <a class="work-card" href="https://soundcloud.com/ff_ivanovski/into-my-day-demo">
@@ -82,7 +92,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="section-num">03</span>
-      <h2 class="section-title">Listening</h2>
+      <h2 class="section-title">LISTEN</h2>
     </div>
 
     <div class="listening-embed">
@@ -96,13 +106,11 @@
   <div class="wrap">
     <div class="section-head">
       <span class="section-num">04</span>
-      <h2 class="section-title">SoundCloud</h2>
-    </div>
-
-    <div class="soundcloud-grid">
+      <h2 class="section-title">SOUNDCLOUD</h2>
+  
 
       <div class="soundcloud-card">
-        <iframe width="100%" height="166" scrolling="no" frameborder="no"
+        <iframe width="80%" height="166" scrolling="no" frameborder="no"
           allow="autoplay; encrypted-media"
           src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1949127059&color=%23131313&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
         </iframe>
@@ -111,7 +119,7 @@
           ·
           <a href="https://on.soundcloud.com/0g5i9nSWnytx8pe2eH" target="_blank" rel="noopener">Into My Day (demo)</a>
         </p>
-      </div>
+   </div>
 
      <div class="soundcloud-card">
         <iframe width="100%" height="166" scrolling="no" frameborder="no"
@@ -149,33 +157,31 @@
           <a href="https://soundcloud.com/ff_ivanovski/i-just-wanna-be-good-cate-le-bon-cover" target="_blank" rel="noopener">I Just Wanna Be Good</a>
         </p>
       </div>
-
-      <!-- repeat for tracks 3–6, same pattern -->
-
     </div>
   </div>
 </section>
-</div>
-  </div>
-</section>
+
 
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="section-head">
       <span class="section-num">05</span>
-      <h2 class="section-title">Contact</h2>
+      <h2 class="section-title">CONTACT</h2>
     </div>
-    <h2>Say hello.</h2>
+    <br>
     <div class="contact-links">
-      <a href="mailto:alfiergnewman@gmail.com">alfiergnewman@gmail.com</a>
-      <a href="https://www.instagram.com/kwlalfie">Instagram</a>
+      <a href="mailto:alfiergnewman@gmail.com">email: alfiergnewman@gmail.com</a>
+      <a href="https://www.instagram.com/kwlalfie">instagram: @kwlalfie</a>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    &copy;2026   F.F. IVANOVSKI
+<footer class="glass glass--bottom">
+  <div class="nav-inner">
+    <span class="nav-mark">&copy; 2026 F.F. IVANOVSKI</span>
+    <ul class="nav-links">
+      <li><a href="https://www.instagram.com/kwlalfie" target="_blank" rel="noopener">INSTAGRAM</a></li>
+    </ul>
   </div>
 </footer>
 
