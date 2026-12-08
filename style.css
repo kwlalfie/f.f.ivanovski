@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
 :root {
   --bg: #FFFFFF;
   --ink: #131313;
-  --ink-soft: #131313;
   --line: #E7E7E7;
-  --accent: #2F5CFF;
-  --panel: #F7F7F7;
+  --accent: #F26130;
 
   --space-xs: 12px;
   --space-sm: 24px;
@@ -17,21 +19,20 @@
   --max: 1040px;
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
-  .soundcloud-grid { grid-template-columns: 1fr; }
-}
-
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', 'Helvetica', 'Arial', 'sans-serif';
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -55,98 +56,18 @@ a:hover {
   padding: 0 var(--space-md);
 }
 
-/* Nav */
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-}
-
-.nav-inner {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: var(--space-sm) var(--space-md);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-mark {
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  border: none;
-  flex-shrink: 0;
-}
-
-.nav-links {
-  display: flex;
-  gap: var(--space-md);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links a {
-  font-size: 14px;
-  color: var(--ink-soft);
-  border: none;
-}
-
-.nav-links a:hover { color: var(--accent); }
-
-/* Hero */
-
-.hero {
-  padding: var(--space-xl) var(--space-md) var(--space-lg);
-  max-width: var(--max);
-  margin: 0 auto;
-}
-
-.hero-eyebrow {
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: var(--space-sm);
-}
-
-.hero h1 {
-  font-size: clamp(40px, 7vw, 84px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  margin: 0 0 var(--space-md);
-  max-width: 14ch;
-}
-
-.hero-sub {
-  font-size: 19px;
-  color: var(--ink-soft);
-  max-width: 46ch;
-  margin: 0;
-}
-
-/* Section shell */
-
-section {
-  padding: var(--space-xl) 0;
-}
+section { padding: var(--space-xl) 0; }
 
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: var(--space-md);
   gap: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 .section-num {
   font-size: 13px;
-  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 
@@ -157,7 +78,163 @@ section {
   margin: 0;
 }
 
-/* About */
+/* ==========================================================================
+   Top bar (segmented glass nav)
+
+   One continuous glass layer sits behind everything (.bar::before). Each
+   button's ::before is an identity filter at rest, so the bar reads as one
+   block, and reverses the glass on hover.
+   ========================================================================== */
+
+.bar {
+  --bar-h: 60px;
+  --dissolve: 0.65s;
+
+  /* Everything that makes the resting bar look the way it does */
+  --glass: contrast(1.1) blur(28px) invert(0.8) contrast(0.7) brightness(0.8);
+
+  /* Exact inverse of the last three steps above, then a flip: shows the page
+     as it was before the glass. Filter order must match --reveal-off. */
+  --reveal-off: invert(0) brightness(1) contrast(1);
+  --reveal-on:  invert(1) brightness(0.833) contrast(2.144);
+
+  display: flex;
+  height: var(--bar-h);
+}
+
+.bar--top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+
+.bar [hidden] { display: none !important; }
+.bar ul { margin: 0; padding: 0; list-style: none; }
+
+/* The glass: full bar and the overflow dropdown */
+.bar::before,
+.menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+}
+
+.item { position: relative; display: flex; flex: 0 0 auto; }
+.item--mark { flex: 1 0 auto; }          /* logo button absorbs the spare width */
+.bar-links { display: flex; flex: 0 0 auto; }
+
+/* Button layer */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: var(--reveal-off);
+  backdrop-filter: var(--reveal-off);
+  transition: backdrop-filter var(--dissolve) linear,
+              -webkit-backdrop-filter var(--dissolve) linear;
+}
+
+.item:has(:focus-visible)::before,
+.item:has([aria-expanded="true"])::before {
+  -webkit-backdrop-filter: var(--reveal-on);
+  backdrop-filter: var(--reveal-on);
+}
+
+@media (hover: hover) {
+  .item:hover::before {
+    -webkit-backdrop-filter: var(--reveal-on);
+    backdrop-filter: var(--reveal-on);
+  }
+}
+
+.cell {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+  padding: 0 var(--space-sm);
+  margin: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Text is white, then flips to dark halfway through the dissolve */
+.cell > span {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.3s linear 0.3s;
+  letter-spacing: 0.08em;
+}
+
+.item--mark .cell > span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.item:has(:focus-visible) .cell > span,
+.item:has([aria-expanded="true"]) .cell > span { color: var(--ink); }
+
+@media (hover: hover) {
+  .item:hover .cell > span { color: var(--ink); }
+}
+
+/* Overflow dropdown (filled by script.js) */
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(260px, 100%);
+  display: none;
+  flex-direction: column;
+}
+
+.bar.is-open .menu-panel { display: flex; }
+.menu-panel .item { width: 100%; }
+.menu-panel .cell { height: 48px; }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  max-width: 14ch;
+  margin: 0 0 var(--space-md);
+}
+
+.hero-sub {
+  font-size: 19px;
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
 
 .about-grid {
   display: grid;
@@ -167,21 +244,22 @@ section {
 }
 
 .about-grid img {
+  display: block;
   width: 100%;
   border-radius: 0;
-  display: block;
 }
 
 .about-text p {
   font-size: 17px;
-  color: var(--ink-soft);
   max-width: 60ch;
   margin: 0 0 var(--space-sm);
 }
 
 .about-text p:last-child { margin-bottom: 0; }
 
-/* Work */
+/* ==========================================================================
+   Work
+   ========================================================================== */
 
 .work-grid {
   display: grid;
@@ -189,14 +267,11 @@ section {
   gap: var(--space-md);
 }
 
-.work-card {
-  display: block;
-  border: none;
-}
+.work-card { display: block; border: none; }
 
 .work-card img {
-  width: 100%;
   display: block;
+  width: 100%;
   border-radius: 0;
   margin-bottom: var(--space-xs);
 }
@@ -209,136 +284,24 @@ section {
 
 .work-card p {
   font-size: 14px;
-  color: var(--ink-soft);
   margin: 0;
 }
 
-/* Listening (Spotify) */
+/* ==========================================================================
+   Listening (Spotify)
+   ========================================================================== */
 
 .listening-embed {
+  border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--line);
 }
 
-.listening-note {
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-top: var(--space-xs);
-}
+.listening-embed iframe { display: block; }
 
-.listening-embed iframe {
-  display: block;
-}
-
-/* Instagram */
-
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-sm);
-}
-
-.insta-card {
-  display: block;
-  border: none;
-}
-
-.insta-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  margin-bottom: var(--space-xs);
-}
-
-.insta-card p {
-  font-size: 13px;
-  margin: 0;
-}
-
-.insta-embed-slot p {
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin: 0;
-}
-
-/* Contact / footer */
-
-.contact h2 {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 0 0 var(--space-sm);
-}
-
-.contact-links {
-  display: flex;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-  margin-top: var(--space-md);
-}
-
-footer {
-  padding: var(--space-lg) 0 var(--space-lg);
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-/* Scroll-edge fade */
-
-.fade-edge {
-  position: fixed;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-  z-index: 5;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.fade-edge.top {
-  top: 0;
-  height: 70px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.fade-edge.bottom {
-  bottom: 0;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-/* Responsive */
-
-@media (max-width: 720px) {
-  .about-grid { grid-template-columns: 1fr; gap: var(--space-md); }
-  .about-grid img { max-width: 160px; }
-  .work-grid { grid-template-columns: 1fr; }
-  .insta-grid { grid-template-columns: repeat(2, 1fr); }
-  .hero { padding: var(--space-lg) var(--space-sm); }
-  .wrap { padding: 0 var(--space-sm); }
-
-  .nav-inner { gap: var(--space-sm); }
-
-  .nav-links {
-    gap: var(--space-sm);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    min-width: 0;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .nav-links::-webkit-scrollbar { display: none; }
-
-  .nav-links li { flex: 0 0 auto; }
-}
+/* ==========================================================================
+   SoundCloud
+   ========================================================================== */
 
 .soundcloud-grid {
   display: grid;
@@ -354,9 +317,12 @@ footer {
 
 .soundcloud-caption {
   font-size: 13px;
-  color: var(--ink);
   margin-top: var(--space-xs);
 }
+
+/* ==========================================================================
+   Blog
+   ========================================================================== */
 
 .blog-list {
   display: flex;
@@ -364,10 +330,7 @@ footer {
   gap: var(--space-lg);
 }
 
-.blog-entry {
-  display: block;
-  border: none;
-}
+.blog-entry { display: block; border: none; }
 
 .blog-entry h2 {
   font-size: 24px;
@@ -375,20 +338,16 @@ footer {
   margin: 4px 0 8px;
 }
 
-.blog-entry p {
-  margin: 0;
-  color: var(--ink);
-}
+.blog-entry p { margin: 0; }
 
 .blog-date {
   font-size: 13px;
-  color: var(--ink);
   opacity: 0.6;
 }
 
 .post {
-  padding: var(--space-xl) var(--space-md);
   max-width: 680px;
+  padding: var(--space-xl) var(--space-md);
 }
 
 .post h1 {
@@ -402,4 +361,134 @@ footer {
   font-size: 17px;
   line-height: 1.7;
   margin: 0 0 var(--space-sm);
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-sm);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* ==========================================================================
+   Footer
+   Plain footer (blog pages) + the glass footer bar (home page)
+   ========================================================================== */
+
+footer {
+  padding: var(--space-lg) 0;
+  font-size: 13px;
+}
+
+.glass {
+  --glass-blur: 28px;
+  --glass-invert: 0.8;
+  --glass-contrast: 1.1;
+  --glass-brightness: 0.8;
+
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  -webkit-backdrop-filter: contrast(var(--glass-contrast)) blur(var(--glass-blur)) invert(var(--glass-invert));
+  backdrop-filter: contrast(var(--glass-contrast)) blur(var(--glass-blur)) invert(var(--glass-invert));
+}
+
+/* Children invert against the glass */
+.glass > * {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
+}
+
+.glass--bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.glass--bottom .nav-inner {
+  padding-top: 10px;
+  padding-bottom: 8px;
+  line-height: 1.1;
+}
+
+.nav-mark {
+  flex-shrink: 0;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  border: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Responsive + motion (keep last so these win over the base rules above)
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 var(--space-sm); }
+  .hero { padding: var(--space-lg) var(--space-sm); }
+
+  .about-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+  .about-grid img { max-width: 160px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .soundcloud-grid { grid-template-columns: 1fr; }
+
+  /* footer links scroll sideways instead of wrapping */
+  .nav-inner { gap: var(--space-sm); }
+  .nav-links {
+    flex-wrap: nowrap;
+    gap: var(--space-sm);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links li { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
 }
